@@ -1,0 +1,61 @@
+/* Toàn bộ trang */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Navbar */
+.navbar {
+  margin-bottom: 20px;
+}
+
+/* Nút chính */
+.btn-primary {
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+/* Bảng */
+.table th {
+  background-color: #343a40;
+  color: #fff;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #e9ecef;
+}
+
+/* Alert */
+.alert {
+  margin-top: 10px;
+}
+
+/* --- CSS CHO DESKTOP --- */
+
+.book-list-container {
+    display: grid;
+    /* Hiển thị 3 cột */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+}
+
+.book-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+
+/* --- CSS CHO MOBILE --- */
+@media (max-width: 768px) {
+    .book-list-container {
+        /* Hiển thị 1 cột duy nhất */
+        grid-template-columns: 1fr; 
+    }
+    
+    /* Làm cho form tìm kiếm trên mobile co giãn tốt hơn */
+    .search-form input, .search-form button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}

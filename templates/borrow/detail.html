@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Chi tiết phiếu mượn</h3>
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">{{ record.book.title }}</h5>
+    <p><strong>Tác giả:</strong> {{ record.book.author }}</p>
+    <p><strong>Ngày mượn:</strong> {{ record.borrowed_at.strftime("%d/%m/%Y") }}</p>
+    <p><strong>Hạn trả:</strong> {{ record.due_at.strftime("%d/%m/%Y") }}</p>
+    <p><strong>Trạng thái:</strong> {{ record.status.value }}</p>
+    <p><strong>Tiền phạt:</strong> {{ record.penalty }}</p>
+    {% if record.status != record.status.RETURNED %}
+      <form method="post" action="{{ url_for('borrow.return_action', record_id=record.id) }}">
+        <button class="btn btn-success">Trả sách</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

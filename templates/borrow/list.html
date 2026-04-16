@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Phiếu mượn của tôi</h3>
+<table class="table table-bordered">
+  <thead><tr><th>Sách</th><th>Mượn lúc</th><th>Hạn trả</th><th>Trạng thái</th><th>Phạt</th><th></th></tr></thead>
+  <tbody>
+    {% for r in records %}
+      <tr>
+        <td>{{ r.book.title }}</td>
+        <td>{{ r.borrowed_at.strftime("%d/%m/%Y") }}</td>
+        <td>{{ r.due_at.strftime("%d/%m/%Y") }}</td>
+        <td>{{ r.status.value }}</td>
+        <td>{{ r.penalty }}</td>
+        <td>
+          {% if r.status != r.status.RETURNED %}
+          <form method="post" action="{{ url_for('borrow.return_action', record_id=r.id) }}">
+            <button class="btn btn-sm btn-success">Trả sách</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

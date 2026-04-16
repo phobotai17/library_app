@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Báo cáo Sách Quá Hạn</title>
+    <style>
+        /* CSS cho file PDF */
+        body { font-family: 'Helvetica', 'Arial', sans-serif; }
+        h1 { text-align: center; color: #d9534f; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        thead { background-color: #f2f2f2; }
+        .penalty { color: red; font-weight: bold; }
+        .footer { text-align: right; margin-top: 30px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>Báo cáo Sách Quá Hạn</h1>
+    <p>Ngày lập báo cáo: {{ today_date }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Tên Sách</th>
+                <th>Người Mượn</th>
+                <th>Email</th>
+                <th>Ngày Hết Hạn</th>
+                <th>Tiền Phạt (VND)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ record.book.title }}</td>
+                <td>{{ record.user.name }}</td>
+                <td>{{ record.user.email }}</td>
+                <td>{{ record.due_at.strftime('%d-%m-%Y') }}</td>
+                <td class="penalty">{{ "{:,.0f}".format(record.penalty) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center;">Không có sách nào bị quá hạn.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="footer">
+        <p>Tổng số: {{ records|length }} phiếu mượn quá hạn.</p>
+    </div>
+</body>
+</html>

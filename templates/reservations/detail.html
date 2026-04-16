@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Chi tiết đặt trước</h3>
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title">{{ reservation.book.title }}</h5>
+    <p><strong>Tác giả:</strong> {{ reservation.book.author }}</p>
+    <p><strong>Ngày đặt:</strong> {{ reservation.created_at.strftime("%d/%m/%Y") }}</p>
+    <p><strong>Trạng thái:</strong> {{ reservation.status.value }}</p>
+    {% if reservation.status == reservation.status.PENDING %}
+      <form method="post" action="{{ url_for('reservations.cancel', reservation_id=reservation.id) }}">
+        <button class="btn btn-danger">Hủy đặt trước</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

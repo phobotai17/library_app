@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ book and "Sửa sách" or "Thêm sách" }}</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.title.label }} {{ form.title(class="form-control") }}</div>
+  <div class="mb-3">{{ form.author.label }} {{ form.author(class="form-control") }}</div>
+  <div class="mb-3">{{ form.genre.label }} {{ form.genre(class="form-control") }}</div>
+  <div class="mb-3">{{ form.isbn.label }} {{ form.isbn(class="form-control") }}</div>
+  <div class="mb-3">{{ form.total_copies.label }} {{ form.total_copies(class="form-control") }}</div>
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

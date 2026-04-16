@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 bg-light rounded-3">
+  <h1 class="display-6">Hệ thống quản lý thư viện</h1>
+  <p class="lead">Mượn/trả sách, quản lý độc giả, thống kê, đặt trước.</p>
+  <a class="btn btn-primary" href="{{ url_for('books.list_books') }}">Bắt đầu khám phá sách</a>
+</div>
+{% endblock %}

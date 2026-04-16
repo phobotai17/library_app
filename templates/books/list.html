@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Danh sách sách</h3>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-sm-4"><input name="q" value="{{ q }}" class="form-control" placeholder="Tìm theo tên sách"></div>
+  <div class="col-sm-3"><input name="author" value="{{ author }}" class="form-control" placeholder="Tác giả"></div>
+  <div class="col-sm-3"><input name="genre" value="{{ genre }}" class="form-control" placeholder="Thể loại"></div>
+  <div class="col-sm-2"><button class="btn btn-secondary w-100">Tìm kiếm</button></div>
+</form>
+
+{% if current_user.role.name in ["ADMIN", "LIBRARIAN"] %}
+  <a class="btn btn-success mb-3" href="{{ url_for('books.book_new') }}">Thêm sách</a>
+{% endif %}
+
+<table class="table table-striped">
+  <thead><tr><th>Tên</th><th>Tác giả</th><th>Thể loại</th><th>Sẵn có</th><th></th></tr></thead>
+  <tbody>
+    {% for b in books %}
+      <tr>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.genre }}</td>
+        <td>{{ b.available_copies }}/{{ b.total_copies }}</td>
+        <td><a class="btn btn-sm btn-primary" href="{{ url_for('books.book_detail', book_id=b.id) }}">Xem</a></td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Dashboard thống kê</h3>
+<a href="{{ url_for('admin.report_overdue_pdf') }}" class="btn btn-danger">Xuất PDF Sách Quá Hạn</a>
+<div class="row">
+  <div class="col-md-6">
+    <h5>Sách mượn nhiều nhất</h5>
+    <ul class="list-group">
+      {% for book, count in top_books %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ book.title }} - {{ book.author }}</span>
+          <span class="badge bg-primary">{{ count }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="col-md-6">
+    <h5>Độc giả tích cực</h5>
+    <ul class="list-group">
+      {% for user, count in active_readers %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ user.name }} ({{ user.email }})</span>
+          <span class="badge bg-success">{{ count }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<div class="mt-4">
+  <h5>Sách quá hạn</h5>
+  <table class="table">
+    <thead><tr><th>Độc giả</th><th>Sách</th><th>Hạn trả</th><th>Phạt hiện tại</th></tr></thead>
+    <tbody>
+      {% for r in overdue %}
+        <tr>
+          <td>{{ r.user.name }}</td>
+          <td>{{ r.book.title }}</td>
+          <td>{{ r.due_at.strftime("%d/%m/%Y") }}</td>
+          <td>{{ r.penalty }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="{{ url_for('borrow.refresh_overdue') }}">
+    <button class="btn btn-outline-danger">Cập nhật quá hạn & phạt</button>
+  </form>
+</div>
+{% endblock %}
